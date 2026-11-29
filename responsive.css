@@ -246,7 +246,7 @@ body.page-leaving main, body.page-leaving .site-footer { opacity: 1; }
 
 /* Portfolio identity, shared navigation and page typography. */
 :root {
-  --header-height: 80px;
+  --header-height: 130px;
   --page-gutter: clamp(20px, 4.5vw, 88px);
   --studio-cream: #f5f3ee;
 }
@@ -274,9 +274,8 @@ body.page-leaving main, body.page-leaving .site-footer { opacity: 1; }
 .portfolio h1,.portfolio h2,.portfolio h3 { font-weight: 700; }
 .portfolio em { font-family: Georgia,'Times New Roman',serif; font-weight: 400; }
 .portfolio-intro { padding-block: clamp(28px,3.4vw,64px) 25px; }
-.intro-meta,.intro-line,.project-label,.work-heading,.feature-caption,.enquiry .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.intro-meta,.meta { font-size: 11px; line-height: 1.4; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.intro-meta { color: var(--gold); }
+.intro-line,.project-label,.work-heading,.feature-caption,.enquiry .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.meta { font-size: 11px; line-height: 1.4; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .portfolio-intro h1 { margin: .18em 0 .2em; font-size: clamp(54px,10.75vw,185px); line-height: 1.02; letter-spacing: -.073em; }
 .portfolio-intro h1 em { color: var(--gold); letter-spacing: -.082em; }
 .intro-line { border-top: 1px solid rgb(194 182 161 / 36%); padding-top: 16px; font-size: clamp(14px,1.22vw,20px); }
@@ -311,9 +310,8 @@ body.page-leaving main, body.page-leaving .site-footer { opacity: 1; }
 .enquiry { padding-block: clamp(50px,6vw,100px); background: var(--gold); color: var(--midnight); }
 .enquiry-link { white-space: nowrap; }
 @media (max-width:700px) {
-  :root { --header-height: 68px; }
+  :root { --header-height: 118px; }
   .site-header.frame-header .brand img { width: 44px; height: 44px; }
-  .intro-meta { align-items: flex-start; gap: 12px; font-size: 9px; }
   .portfolio-intro h1 { font-size: clamp(46px,10.6vw,72px); margin-block: .45em; }
   .intro-line { align-items: flex-start; }
   .intro-line p { max-width: 23ch; }
