@@ -1,5 +1,8 @@
 /* Shared responsive layout and loading refinements. */
 :root {
+  --midnight: #021321;
+  --midnight-soft: #092339;
+  --gold: #c2b6a1;
   --header-height: 130px;
   --page-gutter: 50px;
 }
