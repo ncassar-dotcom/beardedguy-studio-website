@@ -18,17 +18,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="styles.css?v=studio-palette-1">
+    <link rel="stylesheet" href="responsive.css?v=menu-height-2">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header frame-header">
-      <a class="brand" href="index.html"><img src="assets/header-icon.png" alt="Beardedguy Studio logo" width="69" height="69"></a>
+      <a class="brand" href="index.html" aria-label="Beardedguy Studio home">
+        <img src="assets/header-icon.png" alt="Beardedguy Studio logo" width="69" height="69">
+      </a>
       <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
-        <a href="work.html">Work</a><a href="about.html">About</a><a class="active" aria-current="page" href="contact.html">Contact</a>
+        <a href="index.html#selected-work">Selected work</a><a href="https://www.behance.net/beardedguystudios" target="_blank" rel="noreferrer">Folio ↗</a><a href="about.html">Studio</a><a class="active" aria-current="page" href="contact.html">Contact</a>
       </nav>
-      <div class="header-actions"><a class="pill-link" href="https://www.teepublic.com/en-gb/user/beardedguy" target="_blank" rel="noreferrer">Merch</a><a class="pill-link" href="http://www.n-vil.com/FolioBook.pdf" target="_blank" rel="noreferrer">Folio Book</a></div>
+      <div class="header-actions">
+        <a class="pill-link" href="https://www.teepublic.com/en-gb/user/beardedguy" target="_blank" rel="noreferrer">Merch</a>
+        <a class="pill-link" href="http://www.n-vil.com/FolioBook.pdf" target="_blank" rel="noreferrer">Folio Book</a>
+      </div>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
     </header>
     <main id="main-content" tabindex="-1">
