@@ -240,3 +240,88 @@ body.page-leaving main, body.page-leaving .site-footer { opacity: 1; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Portfolio identity, shared navigation and page typography. */
+:root {
+  --header-height: 80px;
+  --page-gutter: clamp(20px, 4.5vw, 88px);
+  --studio-cream: #f5f3ee;
+}
+.site-header.frame-header {
+  background: var(--midnight);
+  min-height: var(--header-height);
+  height: var(--header-height);
+  padding: 8px var(--page-gutter);
+  border-bottom: 1px solid rgb(194 182 161 / 30%);
+}
+.site-header.frame-header .brand img { width: 54px; height: 54px; }
+.site-header.frame-header .main-nav a, .site-header.frame-header .pill-link {
+  font-size: 14px; font-weight: 500; text-transform: none; letter-spacing: .01em;
+}
+.frame-header .pill-link { border-radius: 2px; }
+.page-hero { min-height: 0; padding: calc(var(--header-height) + 72px) var(--page-gutter) 65px; background: var(--midnight); }
+.page-hero::before, .page-section::before { display: none; }
+.page-hero-inner { width: 100%; max-width: 1450px; margin: auto; }
+.page-hero h1, .page-hero h1.motion-title { font-size: clamp(46px, 7.8vw, 116px); letter-spacing: -.055em; text-transform: none; line-height: .99; }
+.page-hero p { max-width: 48ch; color: var(--gold); }
+.site-footer.frame-footer { background: var(--midnight); color: white; padding-inline: var(--page-gutter); }
+.portfolio { background: var(--midnight); color: white; padding-top: var(--header-height); }
+.portfolio .wrap { width: min(calc(100% - var(--page-gutter) * 2), 1600px); margin-inline: auto; }
+.portfolio h1,.portfolio h2,.portfolio h3,.portfolio p { margin: 0; text-transform: none; }
+.portfolio h1,.portfolio h2,.portfolio h3 { font-weight: 700; }
+.portfolio em { font-family: Georgia,'Times New Roman',serif; font-weight: 400; }
+.portfolio-intro { padding-block: clamp(28px,3.4vw,64px) 25px; }
+.intro-meta,.intro-line,.project-label,.work-heading,.feature-caption,.enquiry .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.intro-meta,.meta { font-size: 11px; line-height: 1.4; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.intro-meta { color: var(--gold); }
+.portfolio-intro h1 { margin: .18em 0 .2em; font-size: clamp(54px,10.75vw,185px); line-height: 1.02; letter-spacing: -.073em; }
+.portfolio-intro h1 em { color: var(--gold); letter-spacing: -.082em; }
+.intro-line { border-top: 1px solid rgb(194 182 161 / 36%); padding-top: 16px; font-size: clamp(14px,1.22vw,20px); }
+.intro-line a,.text-link,.enquiry-link { text-underline-offset: .3em; text-decoration: underline; }
+.feature { padding-bottom: clamp(40px,5.5vw,94px); }
+.feature-link { display: block; }
+.feature-link > img { width: 100%; height: auto; aspect-ratio: 2.65; object-fit: cover; object-position: 50% 49%; }
+.feature-caption { padding-top: 16px; }
+.feature-caption .meta { color: var(--gold); }
+.portfolio .feature-caption h2 { font-size: clamp(24px,2.6vw,48px); line-height: 1.18; letter-spacing: -.045em; }
+.round-arrow { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--gold); border-radius: 50%; font-size: 24px; }
+.portfolio-work { background: var(--studio-cream); color: var(--midnight); padding-block: clamp(52px,7vw,112px); }
+.work-heading { align-items: baseline; margin-bottom: clamp(28px,4vw,62px); }
+.work-heading h2,.studio-note h2,.enquiry h2 { font-size: clamp(44px,6.7vw,112px); line-height: 1; letter-spacing: -.064em; }
+.text-link,.enquiry-link { font-weight: 600; }
+.project-grid { display: grid; grid-template-columns: 1.16fr 1fr; gap: clamp(32px,5vw,90px) clamp(24px,4vw,72px); align-items: start; }
+.project { min-width: 0; }
+.project:nth-child(even) { margin-top: clamp(28px,5vw,86px); }
+.project a { display: block; }
+.project-image { overflow: hidden; background: var(--gold); }
+.project-image img { display: block; width: 100%; height: auto; aspect-ratio: 1.3; object-fit: cover; transition: transform .35s ease; }
+.project a:hover img { transform: scale(1.025); }
+.project-label { margin-top: 16px; border-bottom: 1px solid rgb(2 19 33 / 25%); padding-bottom: 7px; }
+.project-label > :last-child { font-size: 20px; }
+.portfolio .project h3 { font-size: clamp(25px,3.3vw,57px); letter-spacing: -.055em; line-height: 1.1; margin: 12px 0 6px; }
+.project p { max-width: 48ch; line-height: 1.5; color: #374650; }
+.folio-cta { display: flex; align-items: center; justify-content: space-between; border-block: 1px solid var(--midnight); margin-top: clamp(40px,6vw,100px); padding: 19px 0; font-size: clamp(22px,2.7vw,44px); letter-spacing: -.045em; }
+.studio-note { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding-block: clamp(60px,8vw,130px); }
+.studio-note h2 em { display: block; color: var(--gold); }
+.studio-note p { font-size: clamp(19px,2vw,34px); line-height: 1.4; letter-spacing: -.025em; }
+.studio-note .text-link { display: inline-block; margin-top: 20px; color: var(--gold); }
+.enquiry { padding-block: clamp(50px,6vw,100px); background: var(--gold); color: var(--midnight); }
+.enquiry-link { white-space: nowrap; }
+@media (max-width:700px) {
+  :root { --header-height: 68px; }
+  .site-header.frame-header .brand img { width: 44px; height: 44px; }
+  .intro-meta { align-items: flex-start; gap: 12px; font-size: 9px; }
+  .portfolio-intro h1 { font-size: clamp(46px,10.6vw,72px); margin-block: .45em; }
+  .intro-line { align-items: flex-start; }
+  .intro-line p { max-width: 23ch; }
+  .intro-line a { white-space: nowrap; }
+  .feature-link > img { aspect-ratio: 1.45; }
+  .round-arrow { width: 40px; height: 40px; }
+  .work-heading,.enquiry .wrap { align-items: flex-start; flex-direction: column; }
+  .project-grid,.studio-note { grid-template-columns: 1fr; gap: 36px; }
+  .project:nth-child(even) { margin: 0; }
+  .studio-note h2 em { display: inline; }
+}
+@media (prefers-reduced-motion:reduce) { .project a:hover img { transform:none; } }
+.discipline-link { display:inline-block; margin-top:32px; }
+.portfolio .discipline-link + .folio-cta { margin-top:22px; }
