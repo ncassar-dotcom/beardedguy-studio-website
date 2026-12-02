@@ -55,6 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(false, 'Please send the form from the contact page.', 405);
 }
 
+if (isset($_POST['contact_fax']) && $_POST['contact_fax'] !== '') {
+    respond(true, 'Thank you. Your enquiry has been sent.');
+}
+
 foreach (array('name', 'email', 'project', 'message') as $field) {
     if (isset($_POST[$field]) && !is_string($_POST[$field])) {
         respond(false, 'Please provide valid enquiry details.', 422);
@@ -76,6 +80,62 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 if (strlen($name) > 200 || strlen($email) > 254 || strlen($project) > 200 || strlen($message) > 10000) {
     respond(false, 'Please shorten your enquiry and try again.', 422);
+}
+
+// Reserve a submission under an exclusive lock before sending any mail.
+function reserve_enquiry($address) {
+    $directory = sys_get_temp_dir() . '/bgs-enquiries-' . substr(hash('sha256', __DIR__), 0, 20);
+    if (!is_dir($directory) && !@mkdir($directory, 0700) && !is_dir($directory)) {
+        return false;
+    }
+    if (is_link($directory) || (fileperms($directory) & 0077) !== 0 ||
+        (function_exists('posix_geteuid') && fileowner($directory) !== posix_geteuid())) {
+        return false;
+    }
+    $lock = @fopen($directory . '/lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX)) {
+        return false;
+    }
+    try {
+        $path = $directory . '/recent.json';
+        $raw = is_file($path) ? file_get_contents($path) : '{}';
+        $recent = $raw === false ? null : json_decode($raw, true);
+        if (!is_array($recent)) {
+            return false;
+        }
+        $now = time();
+        foreach ($recent as $key => $times) {
+            $recent[$key] = array_values(array_filter($times, function ($timestamp) use ($now) {
+                return $timestamp > $now - 3600;
+            }));
+            if (!$recent[$key]) {
+                unset($recent[$key]);
+            }
+        }
+        $key = hash('sha256', $address);
+        $times = $recent[$key] ?? array();
+        if (count($times) >= 3) {
+            return max(1, $times[0] + 3600 - $now);
+        }
+        $recent[$key][] = $now;
+        $data = json_encode($recent);
+        $temporary = $path . '.new';
+        if (file_put_contents($temporary, $data) !== strlen($data) || !rename($temporary, $path)) {
+            return false;
+        }
+        return 0;
+    } finally {
+        fclose($lock);
+    }
+}
+
+$wait = reserve_enquiry($_SERVER['REMOTE_ADDR'] ?? '');
+if ($wait === false) {
+    respond(false, 'The form is temporarily unavailable. Please email info@n-vil.com directly.', 503);
+}
+if ($wait > 0) {
+    header('Retry-After: ' . $wait);
+    respond(false, 'Several enquiries have already been submitted from this connection. Please try again later or email info@n-vil.com directly.', 429);
 }
 
 $subject = 'Website enquiry from ' . $name;
